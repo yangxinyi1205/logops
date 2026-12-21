@@ -3,10 +3,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
  
-LOG_FILE="data/logs/access.log"
+LOG_FILE="./logs/nginx/access.log"
+REPORT_FILE="./out/report.md"
 TOP=10
 OUT_DIR="out"
  
+if [ ! -s "$LOG_FILE"]; then
+  echo "暂时无真实访问日志，请先访问网站。"
+  exit 0
+fi
+
 usage() {
   cat <<'EOFUSAGE'
 用法: ./analyze.sh [选项]

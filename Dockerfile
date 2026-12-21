@@ -15,7 +15,7 @@ COPY conf/nginx.conf /etc/nginx/nginx.conf
 # 占位首页；正式报告由 compose 卷挂载 out 目录覆盖
 RUN echo '<h1>logops web</h1>' > /usr/share/nginx/html/index.html
  
-USER app
+#USER app
 EXPOSE 8080
  
 # -e 指定早期错误日志到 app 可写的 /tmp/nginx，避免写默认 /var/log/nginx 被拒
