@@ -1,3 +1,0 @@
-# logops 巡检定时任务（M5）：每 10 分钟检查一次，结果追加到 out/check.cron.log
-PATH=/usr/local/bin:/usr/bin:/bin
-*/10 * * * * cd /home/yy/logops && ./check.sh >> out/check.cron.log 2>&1
